@@ -98,6 +98,10 @@
 		653CF20F2FA4726D00EB6DB0 /* UI */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = UI; sourceTree = "<group>"; };
 		654EC2152F8A2DA4009CE88B /* Models */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Models; sourceTree = "<group>"; };
 		654EC21F2F8CC6FB009CE88B /* Services */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Services; sourceTree = "<group>"; };
+		6565EAF730C0796E00597D3D /* Models */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Models; sourceTree = "<group>"; };
+		6565EAF830C0797D00597D3D /* Services */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Services; sourceTree = "<group>"; };
+		6565EAF930C0798C00597D3D /* ViewControllers */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ViewControllers; sourceTree = "<group>"; };
+		6565EAFA30C0799900597D3D /* Coordinators */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Coordinators; sourceTree = "<group>"; };
 		65799222305A0F1700B98A77 /* Documents */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Documents; sourceTree = "<group>"; };
 		65963DF72F83D9040018DEC9 /* StorageService */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = StorageService; sourceTree = "<group>"; };
 		65EE9FC52FB8468B006F9118 /* Coordinators */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Coordinators; sourceTree = "<group>"; };
@@ -212,6 +216,10 @@
 		65BDAE143094220200C5FBBB /* RealmHomework */ = {
 			isa = PBXGroup;
 			children = (
+				6565EAFA30C0799900597D3D /* Coordinators */,
+				6565EAF930C0798C00597D3D /* ViewControllers */,
+				6565EAF830C0797D00597D3D /* Services */,
+				6565EAF730C0796E00597D3D /* Models */,
 			);
 			path = RealmHomework;
 			sourceTree = "<group>";
@@ -249,6 +257,10 @@
 				653CF20F2FA4726D00EB6DB0 /* UI */,
 				654EC2152F8A2DA4009CE88B /* Models */,
 				654EC21F2F8CC6FB009CE88B /* Services */,
+				6565EAF730C0796E00597D3D /* Models */,
+				6565EAF830C0797D00597D3D /* Services */,
+				6565EAF930C0798C00597D3D /* ViewControllers */,
+				6565EAFA30C0799900597D3D /* Coordinators */,
 				65799222305A0F1700B98A77 /* Documents */,
 				65EE9FC52FB8468B006F9118 /* Coordinators */,
 			);
