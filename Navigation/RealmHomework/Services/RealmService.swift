@@ -47,4 +47,25 @@ final class RealmService {
         
     } // saveQuote()
     
+    func getQuotes() -> Results<QuoteObject> {
+        
+        return realm.objects(QuoteObject.self)
+            .sorted(byKeyPath: "downloadedAt", ascending: false)
+        
+    } // getQuotes()
+    
+    func getCategories() -> Results<CategoryObject> {
+        
+        return realm.objects(CategoryObject.self)
+            .sorted(byKeyPath: "name", ascending: true)
+        
+    } // getCategories()
+    
+    func getQuotes(by categoryName: String) -> Results<QuoteObject> {
+        
+        return getQuotes()
+            .filter("ANY categories.name == %@", categoryName)
+        
+    } // getQuotes()
+    
 } // RealmService
