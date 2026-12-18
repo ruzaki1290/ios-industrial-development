@@ -70,12 +70,34 @@ final class AppCoordinator: Coordinator {
         let settingsNavigationController = UINavigationController(
             rootViewController: settingsVC
         )
+        
+        let apiService = APIService()
+        guard let realmService = try? RealmService() else {
+            print("Failed to initialize Realm")
+            return
+        }
+        
+        let downloadVC = DownloadViewController(
+            apiService: apiService,
+            realmService: realmService
+        )
+        
+        let downloadNavigationController = UINavigationController(
+            rootViewController: downloadVC
+        )
+
+        downloadNavigationController.tabBarItem = UITabBarItem(
+            title: "Quotes",
+            image: UIImage(systemName: "quote.bubble"),
+            tag: 4
+        )
 
         tabBarController.viewControllers = [
             profileCoordinator!.navigationController,
             feedCoordinator!.navigationController,
             documentsNavigationController,
-            settingsNavigationController
+            settingsNavigationController,
+            downloadNavigationController
         ]
 
         window.rootViewController = tabBarController

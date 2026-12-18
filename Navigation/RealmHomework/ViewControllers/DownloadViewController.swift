@@ -4,6 +4,7 @@
 //
 
 import UIKit
+import SnapKit
 
 final class DownloadViewController: UIViewController {
     
@@ -53,6 +54,42 @@ final class DownloadViewController: UIViewController {
         super.viewDidLoad()
         
         view.backgroundColor = .systemBackground
+        setupUI()
+    }
+    
+    private func setupUI() {
+        
+        view.addSubview(quoteLabel)
+        view.addSubview(downloadButton)
+        view.addSubview(activityIndicator)
+        
+        quoteLabel.snp.makeConstraints { make in
+            make.centerY.equalToSuperview().offset(-60)
+            make.leading.trailing.equalToSuperview().inset(24)
+        }
+        
+        downloadButton.snp.makeConstraints { make in
+            make.top.equalTo(quoteLabel.snp.bottom).offset(24)
+            make.leading.trailing.equalToSuperview().inset(24)
+            make.height.equalTo(50)
+        }
+        
+        activityIndicator.snp.makeConstraints { make in
+            make.top.equalTo(downloadButton.snp.bottom).offset(24)
+            make.centerX.equalToSuperview()
+        }
+        
+        downloadButton.addTarget(
+            self,
+            action: #selector(downloadButtonTapped),
+            for: .touchUpInside
+        )
+        
+    } // setupUI()
+    
+    @objc private func downloadButtonTapped() {
+        downloadButton.isEnabled = false
+        activityIndicator.startAnimating()
     }
     
 } // DownloadViewController
