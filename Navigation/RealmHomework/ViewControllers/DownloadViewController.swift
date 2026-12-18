@@ -90,6 +90,24 @@ final class DownloadViewController: UIViewController {
     @objc private func downloadButtonTapped() {
         downloadButton.isEnabled = false
         activityIndicator.startAnimating()
+        
+        Task {
+            defer {
+                activityIndicator.stopAnimating()
+                downloadButton.isEnabled = true
+            }
+            do {
+                let quote = try await apiService.fetchRandomQuote()
+                try realmService.saveQuote(quote)
+                                
+                quoteLabel.text = quote.value
+                
+            } catch {
+                print("Failed to load or save quote: \(error)")
+                quoteLabel.text = "Не удалось загрузить или сохранить цитату"
+            }
+        }
+        
     }
     
 } // DownloadViewController
