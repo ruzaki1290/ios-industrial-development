@@ -105,6 +105,20 @@ final class AppCoordinator: Coordinator {
             image: UIImage(systemName: "list.bullet"),
             tag: 5
         )
+        
+        let categoriesVC = CategoriesViewController(
+            realmService: realmService
+        )
+
+        let categoriesNavigationController = UINavigationController(
+            rootViewController: categoriesVC
+        )
+
+        categoriesNavigationController.tabBarItem = UITabBarItem(
+            title: "Categories",
+            image: UIImage(systemName: "folder"),
+            tag: 6
+        )
 
         tabBarController.viewControllers = [
             profileCoordinator!.navigationController,
@@ -112,7 +126,8 @@ final class AppCoordinator: Coordinator {
             documentsNavigationController,
             settingsNavigationController,
             downloadNavigationController,
-            quotesListNavigationController
+            quotesListNavigationController,
+            categoriesNavigationController
         ]
 
         window.rootViewController = tabBarController

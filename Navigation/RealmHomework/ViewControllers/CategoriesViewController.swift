@@ -46,6 +46,9 @@ final class CategoriesViewController: UIViewController {
         super.viewWillAppear(animated)
 
         categories = realmService.getCategories()
+        
+        print("Total saved categories: \(categories?.count ?? 0)")
+        
         tableView.reloadData()
     }
 
@@ -107,7 +110,15 @@ extension CategoriesViewController: UITableViewDelegate {
             return
         }
 
-        print("Selected category: \(category.name)")
+        let quotesListVC = QuotesListViewController(
+            realmService: realmService,
+            categoryName: category.name
+        )
+
+        navigationController?.pushViewController(
+            quotesListVC,
+            animated: true
+        )
     }
     
 } // CategoriesViewController

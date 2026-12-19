@@ -10,6 +10,7 @@ import RealmSwift
 final class QuotesListViewController: UIViewController {
     
     private let realmService: RealmService
+    private let categoryName: String?
     private var quotes: Results<QuoteObject>?
     
     private let tableView: UITableView = {
@@ -25,8 +26,9 @@ final class QuotesListViewController: UIViewController {
         return tableView
     }()
     
-    init(realmService: RealmService) {
+    init(realmService: RealmService, categoryName: String? = nil) {
         self.realmService = realmService
+        self.categoryName = categoryName
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -37,7 +39,7 @@ final class QuotesListViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Сохранённые цитаты"
+        title = categoryName?.capitalized ?? "Сохранённые цитаты"
         view.backgroundColor = .systemBackground
 
         setupUI()
@@ -45,8 +47,13 @@ final class QuotesListViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-
-        quotes = realmService.getQuotes()
+        
+        if let categoryName = categoryName {
+            quotes = realmService.getQuotes(by: categoryName)
+        } else {
+            quotes = realmService.getQuotes()
+        }
+        
         tableView.reloadData()
     }
 
