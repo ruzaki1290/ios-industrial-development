@@ -98,9 +98,6 @@ final class DownloadViewController: UIViewController {
             }
             do {
                 let quote = try await apiService.fetchRandomQuote()
-                
-                print("Received categories: \(quote.categories)")
-                
                 try realmService.saveQuote(quote)
                                 
                 quoteLabel.text = quote.value

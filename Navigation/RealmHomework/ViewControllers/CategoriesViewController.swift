@@ -46,9 +46,6 @@ final class CategoriesViewController: UIViewController {
         super.viewWillAppear(animated)
 
         categories = realmService.getCategories()
-        
-        print("Total saved categories: \(categories?.count ?? 0)")
-        
         tableView.reloadData()
     }
 
