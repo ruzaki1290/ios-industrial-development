@@ -91,13 +91,28 @@ final class AppCoordinator: Coordinator {
             image: UIImage(systemName: "quote.bubble"),
             tag: 4
         )
+        
+        let quotesListVC = QuotesListViewController(
+            realmService: realmService
+        )
+
+        let quotesListNavigationController = UINavigationController(
+            rootViewController: quotesListVC
+        )
+
+        quotesListNavigationController.tabBarItem = UITabBarItem(
+            title: "Saved",
+            image: UIImage(systemName: "list.bullet"),
+            tag: 5
+        )
 
         tabBarController.viewControllers = [
             profileCoordinator!.navigationController,
             feedCoordinator!.navigationController,
             documentsNavigationController,
             settingsNavigationController,
-            downloadNavigationController
+            downloadNavigationController,
+            quotesListNavigationController
         ]
 
         window.rootViewController = tabBarController
